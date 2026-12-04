@@ -1,0 +1,18 @@
+services:
+  tm-tasks-db:
+    image: mongo:latest
+    container_name: tm-tasks-db
+    ports:
+      - "4440:27017"
+    volumes:
+      - "E:/Projects/Databases used in Projects/tm/tm-tasks-db:/data/db"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo
+      MONGO_INITDB_ROOT_PASSWORD: password
+    networks:
+      - tm
+
+networks:
+  tm:
+    name: tm
+    driver: bridge

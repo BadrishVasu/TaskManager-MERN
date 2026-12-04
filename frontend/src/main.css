@@ -1,0 +1,47 @@
+/*Importing Inter font from Google Fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-sans-serif: 'Inter', sans-serif;
+    --color-flowhite: #fffaf0;
+    --color-turboblue: #007990;
+    --color-turboblue-darker: #006477;
+    --color-solblue1: #073642;
+}
+
+@layer base {
+    body {
+        @apply text-solblue1;
+    }
+
+    h1 {
+        @apply text-4xl font-bold;
+    }
+
+    h3 {
+        @apply text-xl font-bold;
+    }
+}
+
+@layer components {
+    .turbo-borders {
+        @apply border border-gray-400 rounded-md;
+    }
+
+    .btn {
+        @apply bg-turboblue rounded-md text-flowhite hover:bg-turboblue-darker hover:cursor-pointer;
+    }
+
+    .body-cell-padding {
+        @apply px-4 py-1;
+    }
+
+    .head-cell-padding {
+        @apply px-4 pb-1;
+    }
+
+    .media-home {
+        @apply max-lg:flex-col max-lg:items-center;
+    }
+}
