@@ -20,7 +20,7 @@ const Sidebar = () => {
     const createTask = async () => {
 
         try {
-            await axios.post('${BACKEND_API_URL}/api/tasks', newTask);
+            await axios.post(`${BACKEND_API_URL}/api/tasks`, newTask);
             setNewTask({
                 title: '',
                 description: '',

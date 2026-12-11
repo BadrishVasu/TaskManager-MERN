@@ -1,3 +1,5 @@
 .idea
 .run
+.env*
+!.env.example
 AGENTS.md

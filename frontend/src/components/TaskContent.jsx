@@ -1,12 +1,14 @@
-import axios from 'axios';
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import Modal from "./Modal.jsx";
 import UpdateTaskComponent from "./UpdateTaskComponent.jsx";
 import DeleteTaskComponent from "./DeleteTaskComponent.jsx";
 import ViewTaskComponent from "./ViewTaskComponent.jsx";
 import { socket } from '../socket.js';
-import { BACKEND_API_URL } from '../../config.js';
+
+// UNCOMMENT 11-12 AND 41-45, COMMENT ALL WEBSOCKET CODE TO USE AXIOS FOR FETCHING TASKS
+// import { BACKEND_API_URL } from '../../config.js';
+// import axios from 'axios';
 
 const TaskContent = () => {
     // To get task data from backend
@@ -55,7 +57,13 @@ const TaskContent = () => {
 
             {/* Table of Tasks */}
             <div className='turbo-borders px-5 py-3 min-h-150 bg-flowhite/25 backdrop-blur-sm shadow-md/20 flex flex-col grow gap-5 overflow-auto'>
-                <h1 className="h1">Tasks.</h1>
+                <div className='flex items-center justify-between'>
+                    <h1 className='h1'>Tasks.</h1>
+                    <div className='turbo-borders px-3 py-1 bg-flowhite/60 shadow-md/10 flex items-center gap-2 text-sm font-medium' role='status' aria-live='polite'>
+                        <span className={`h-2.5 w-2.5 rounded-full ${isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}/>
+                        <span>{isConnected ? 'Live' : 'Disconnected'}</span>
+                    </div>
+                </div>
                 <table className='table-auto'>
                     <thead>
                         <tr className='border-b border-gray-400'>

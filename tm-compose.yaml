@@ -5,12 +5,15 @@ services:
     ports:
       - "4440:27017"
     volumes:
-      - "E:/Projects/Databases used in Projects/tm/tm-tasks-db:/data/db"
+      - "${TM_TASKS_DB_DATA:-tm-tasks-data}:/data/db"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: mongo
-      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_ROOT_USERNAME:-mongo}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_ROOT_PASSWORD:-password}"
     networks:
       - tm
+
+volumes:
+  tm-tasks-data:
 
 networks:
   tm:
